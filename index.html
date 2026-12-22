@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jay Prabhakar Dhotre — AI, Computer Vision &amp; Systems Portfolio</title>
+  <meta name="description" content="Portfolio of Jay Prabhakar Dhotre — B.E. Computer Engineering (SPPU, 9.48/10 SGPA), AI/ML &amp; Multimodal Systems researcher, and full-stack builder based in Pune, India." />
+  <meta property="og:title" content="Jay Prabhakar Dhotre — AI, Computer Vision &amp; Systems" />
+  <meta property="og:description" content="Research papers (IJCRT / ICICCT 2026), SecureVault 2.0, local RAG tools, internships, and playful interactive demos." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ff4d6d" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky utility header inspired by Josh W. Comeau -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Jay Dhotre home">
+        <span class="brand-mark">JD</span>
+        <span>Jay Dhotre</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#beyond">Beyond Code</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="Toggle interactive sound effects">🔊 Sound</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" title="Toggle dark mode">🌙 Dark</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="container mobile-drawer" aria-label="Mobile navigation">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#beyond">Beyond Code</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div id="top" class="container">
+      <section id="about" class="card hero">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Pune, India · B.E. Computer Engineering (2023–2027)
+            </div>
+
+            <h1>Hi there! I&apos;m <span class="hero-accent">Jay</span>.</h1>
+
+            <div class="pronounce-row">
+              
+              <div class="location-chip">
+                <span>Pune →</span>
+                <select id="destSelect" aria-label="Select destination to estimate distance from Pune">
+                  <option value="tokyo">Tokyo</option>
+                  <option value="beijing">Beijing</option>
+                  <option value="paris">Paris</option>
+                  <option value="london">London</option>
+                  <option value="sf">San Francisco</option>
+                </select>
+                <strong id="distanceReadout">~6,750 km</strong>
+                <button id="unitToggle" type="button" style="border:none;background:none;text-decoration:underline;color:var(--violet);font-weight:700;padding:0">mi</button>
+              </div>
+            </div>
+
+            <p class="hero-lead">
+              Final-year Computer Engineering student at <strong>Savitribai Phule Pune University  &amp; Research (SPPU)</strong> building
+              multimodal AI, computer vision, local RAG tools, and verifiable blockchain systems.
+            </p>
+
+            <div class="hero-actions">
+              <button id="openCvBtn" class="btn btn-primary" type="button">View Printable CV</button>
+              <a class="btn btn-secondary" href="https://github.com/Jaydhotre-Engg" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <button id="copyEmailHero" class="btn btn-ghost" type="button">Copy Email</button>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/jay-dhotre-357b33329" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-illustration">
+              <img src="./assets/hero-illustration.svg" alt="Stylized workstation illustration showing neural network graph, code bars, analytics badge, signal check, plant, and coffee mug" />
+            </div>
+            <div class="hero-mini-stats">
+              <div class="mini-stat">
+                <strong>9.48/10</strong>
+                <span>Current SGPA</span>
+              </div>
+              <div class="mini-stat">
+                <strong>Top 10%</strong>
+                <span>Class Standing</span>
+              </div>
+              <div class="mini-stat">
+                <strong>ICICCT &apos;26</strong>
+                <span>Published Paper</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Playful interactive toys strip (Josh W. Comeau homage) -->
+    <section class="container section" aria-label="Interactive playground widgets" style="margin-top:2rem">
+      <div class="toys-grid">
+        <!-- Sound Pad -->
+        <div class="card toy-card">
+          <div>
+            <div class="toy-label coral">Mini Synth Pad</div>
+            <p class="toy-desc">Click or tap keys <strong>Q W E R</strong> to trigger Web Audio beats.</p>
+          </div>
+          <div class="pad-grid">
+            <button class="pad-btn" type="button" data-kind="kick" data-label="Kick"><kbd>Q</kbd><span>Kick</span></button>
+            <button class="pad-btn" type="button" data-kind="hat" data-label="Hat"><kbd>W</kbd><span>Hat</span></button>
+            <button class="pad-btn" type="button" data-kind="snare" data-label="Snare"><kbd>E</kbd><span>Snare</span></button>
+            <button class="pad-btn" type="button" data-kind="bell" data-label="Bell"><kbd>R</kbd><span>Bell</span></button>
+          </div>
+          <div id="padLast" style="font-family:var(--font-mono);font-size:0.71rem;color:var(--ink-muted)">Ready for input</div>
+        </div>
+
+        <!-- Lab Rig -->
+        <div class="card toy-card">
+          <div>
+            <div class="toy-label violet">Lab Machine</div>
+            <p class="toy-desc">Flip the switch to cycle through my everyday dev stack.</p>
+          </div>
+          <div id="rigBox" class="rig-box">
+            <div class="rig-leds">
+              <span class="led l1"></span>
+              <span class="led l2"></span>
+              <span class="led l3"></span>
+              <span style="margin-left:auto;font-size:0.65rem;opacity:0.7">APCOER · LAB</span>
+            </div>
+            <div id="rigStatus" class="rig-status">Standby · drafting LaTeX paper...</div>
+          </div>
+          <button id="rigToggle" class="btn btn-ghost" type="button" style="width:100%;padding:0.46rem 0.7rem;font-size:0.8rem">Power On Rig</button>
+        </div>
+
+        <!-- Lab Cat -->
+        <div class="card toy-card">
+          <div>
+            <div class="toy-label teal">Debug Buddy</div>
+            <p class="toy-desc">Every late-night model run needs morale support.</p>
+          </div>
+          <button id="catBtn" class="cat-btn" type="button" aria-label="Pet the Lab Cat">
+            <svg class="cat-svg" viewBox="0 0 96 80" aria-hidden="true">
+              <path class="cat-tail" d="M64 56 Q82 54 80 38" fill="none" stroke="#ff6b8a" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="46" cy="54" rx="22" ry="18" fill="#182030"/>
+              <circle cx="44" cy="34" r="18" fill="#182030"/>
+              <polygon points="30,24 27,8 40,18" fill="#182030"/>
+              <polygon points="58,24 61,8 48,18" fill="#182030"/>
+              <polygon points="31,21 29,12 37,19" fill="#ff9eb5"/>
+              <polygon points="57,21 59,12 51,19" fill="#ff9eb5"/>
+              <circle cx="38" cy="33" r="2.6" fill="#2dd4bf"/>
+              <circle cx="50" cy="33" r="2.6" fill="#2dd4bf"/>
+              <polygon points="44,37 41.5,40.5 46.5,40.5" fill="#ff9eb5"/>
+              <path d="M40 43 q4 3.5 8 0" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span id="catCount">Pet the Lab Cat</span>
+          </button>
+        </div>
+
+        <!-- Japanese Flashcard -->
+        <div class="card toy-card">
+          <div>
+            <div class="toy-label amber">JLPT N5 Practice</div>
+            <p class="toy-desc">Sat for N5 in Dec 2026 — still flipping vocab cards daily.</p>
+          </div>
+          <div class="jp-card" aria-live="polite">
+            <span id="jpWord" class="jp-word">こんにちは</span>
+            <span id="jpRomaji" class="jp-romaji">konnichiwa</span>
+            <span id="jpMeaning" class="jp-meaning">Hello / Good afternoon</span>
+          </div>
+          <button id="jpNextBtn" class="btn btn-ghost" type="button" style="width:100%;padding:0.46rem 0.7rem;font-size:0.8rem">Next Card →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Publications -->
+    <section id="research" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Academic &amp; Research</div>
+          <h2 class="section-title">Publications &amp; Graduate Focus</h2>
+          <p class="section-subtitle">
+            Concise, scannable record for faculty, research labs, and scholarship committees.
+          </p>
+        </div>
+      </div>
+
+      <article class="card pub-spotlight">
+        <div class="pub-meta-row">
+          <span class="badge coral">Published · Oct 2026</span>
+          <span class="badge violet">IJCRT</span>
+          <span class="badge teal">Presented · ICICCT 2026</span>
+          <span class="badge neutral">ICNIEE 2026 · Pune</span>
+          <a class="badge pub-link" href="https://ijcrt.org/viewfull.php?paper=IJCRTBZ02023" target="_blank" rel="noreferrer">View Paper ↗</a>
+        </div>
+        <h3 class="pub-title">
+          Adaptive Multi-Sensor Fusion with Context-Aware Feedback for Visually Impaired Navigation
+        </h3>
+        <p class="pub-authors"><strong>Jay Prabhakar Dhotre</strong> · Anantrao Pawar College of Engineering &amp; Research, SPPU</p>
+        <p class="pub-desc">
+          Explores an IoT and AI-driven wearable navigation system that fuses multiple sensory inputs with
+          context-aware feedback to assist visually impaired users in dynamic environments.
+        </p>
+        <div class="pub-actions">
+          <button id="toggleBibtex" class="btn btn-ghost" type="button" style="padding:0.48rem 0.9rem;font-size:0.82rem">View BibTeX</button>
+          <button id="copyBibtex" class="btn btn-secondary" type="button" style="padding:0.48rem 0.9rem;font-size:0.82rem">Copy BibTeX</button>
+        </div>
+        <div id="bibtexDrawer" class="bibtex-drawer">
+          <pre id="bibtexCode" style="margin:0;white-space:pre-wrap"></pre>
+        </div>
+      </article>
+
+      <div class="acceptances-grid">
+        <div class="card interactive acceptance-item">
+          <span class="badge violet">Accepted</span>
+          <h3>ICAMC</h3>
+          <p>International Conference on Artificial Intelligence, Machine Learning and Cybersecurity.</p>
+        </div>
+        <div class="card interactive acceptance-item">
+          <span class="badge teal">Accepted</span>
+          <h3>ICICV</h3>
+          <p>International Conference on Innovations in Computational Intelligence and Computer Vision.</p>
+        </div>
+        <div class="card interactive acceptance-item">
+          <span class="badge amber">Accepted</span>
+          <h3>DACS-2026 · NIT Rourkela</h3>
+          <p>International Conference on Data Analytics and Cyber Security.</p>
+        </div>
+      </div>
+
+      <div class="card research-focus-bar">
+        <div style="font-size:0.9rem;font-weight:700">Research &amp; Program Interests:</div>
+        <div class="tag-row">
+          <span class="tag">Multimodal AI</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Intelligent Systems</span>
+          <span class="tag">CSC Type B (2027)</span>
+          <span class="tag">Erasmus Mundus (IPCVAI / CoDaS)</span>
+          <span class="tag">MEXT (2028)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects + Live GitHub Feed -->
+    <section id="projects" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Things I Build</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Systems spanning verifiable blockchain workflows, local RAG tooling, real-time vision, and cloud architecture.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pills" role="tablist" aria-label="Filter projects">
+          <button class="pill active" type="button" data-cat="all">All</button>
+          <button class="pill" type="button" data-cat="ai-cv">AI &amp; Vision</button>
+          <button class="pill" type="button" data-cat="rag">RAG &amp; Backend</button>
+          <button class="pill" type="button" data-cat="blockchain">Blockchain</button>
+          <button class="pill" type="button" data-cat="fullstack">Full-Stack</button>
+          <button class="pill" type="button" data-cat="cloud">Cloud</button>
+        </div>
+        <input id="projectSearch" class="search-input" type="search" placeholder="Search projects or stack..." aria-label="Search projects" />
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+
+      <!-- Live public GitHub feed -->
+      <div class="card github-panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">
+          <div>
+            <h3 style="margin:0;font-size:1.12rem;display:flex;align-items:center;gap:0.5rem">
+              <span>Live from GitHub</span>
+              <span id="repoCountBadge" class="badge violet">@Jaydhotre-Engg</span>
+            </h3>
+            <p id="githubStatus" style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--ink-muted)">Fetching public repositories…</p>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/Jaydhotre-Engg" target="_blank" rel="noreferrer" style="padding:0.46rem 0.9rem;font-size:0.82rem">
+            View Full Profile ↗
+          </a>
+        </div>
+        <div id="githubGrid" class="github-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience / Education / Milestones -->
+    <section id="journey" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Track Record</div>
+          <h2 class="section-title">Experience, Education &amp; Milestones</h2>
+          <p class="section-subtitle">Switch tabs to browse internships, academic standing, hackathons, and certifications.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Journey categories">
+        <button class="tab-btn active" type="button" data-tab="experience">Internships</button>
+        <button class="tab-btn" type="button" data-tab="education">Education &amp; Papers</button>
+        <button class="tab-btn" type="button" data-tab="milestones">Hackathons &amp; Certs</button>
+      </div>
+
+      <div id="timelineWrap" class="timeline"></div>
+    </section>
+
+    <!-- Technical Toolkit -->
+    <section id="skills" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Toolkit</div>
+          <h2 class="section-title">Languages, ML &amp; Engineering Stack</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill-group">
+          <h3><span style="color:var(--coral)">●</span> Languages &amp; Data</h3>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Java</span>
+            <span class="tag">R</span>
+            <span class="tag">TypeScript 5</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Power BI</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3><span style="color:var(--violet)">●</span> AI, Vision &amp; RAG</h3>
+          <div class="tag-row">
+            <span class="tag">TensorFlow</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">MediaPipe</span>
+            <span class="tag">ChromaDB</span>
+            <span class="tag">Ollama</span>
+            <span class="tag">Multimodal AI</span>
+            <span class="tag">LangChain / RAG</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3><span style="color:var(--teal)">●</span> Web, DB &amp; Research</h3>
+          <div class="tag-row">
+            <span class="tag">React 18</span>
+            <span class="tag">Vite 6</span>
+            <span class="tag">Tailwind CSS 3</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Uvicorn</span>
+            <span class="tag">SQLite / SQLAlchemy</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">LaTeX / IEEEtran</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond Code -->
+    <section id="beyond" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Off the Terminal</div>
+          <h2 class="section-title">Beyond Code</h2>
+        </div>
+      </div>
+
+      <div class="beyond-grid">
+        <div class="card interactive beyond-card">
+          <span class="badge coral">Self-Published · Sept 2026</span>
+          <h3>“24 Skills Kill You”</h3>
+          <p>Authored and formatted a 24-page self-improvement book exploring habits, focus, and technical discipline.</p>
+        </div>
+        <div class="card interactive beyond-card">
+          <span class="badge amber">Language Learning</span>
+          <h3>Japanese (JLPT N5 Track)</h3>
+          <p>Sat for the JLPT N5 exam on Dec 6, 2026 and keeps practicing kanji, reading, and grammar via Genki, Anki, and Duolingo.</p>
+        </div>
+        <div class="card interactive beyond-card">
+          <span class="badge violet">Craft &amp; Typography</span>
+          <h3>LaTeX &amp; Monochrome CVs</h3>
+          <p>Typesets academic manuscripts, IEEE papers, and minimal, non-colored academic CVs in Overleaf and custom LaTeX templates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">✦ Say Hello</div>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-subtitle">
+            Open to research supervision discussions (Fall 2027), AI/ML internships, full-stack collaborations, and hackathons.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-info">
+          <div class="contact-item">
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:jaydhotre125@gmail.com">jaydhotre125@gmail.com</a>
+            </div>
+            <button id="copyEmailBtn" class="btn btn-ghost" type="button" style="padding:0.35rem 0.7rem;font-size:0.78rem">Copy</button>
+          </div>
+          <div id="phoneRow" class="contact-item">
+            <div>
+              <strong>Phone</strong>
+              <span>+91 8766981900</span>
+            </div>
+            <button id="copyPhoneBtn" class="btn btn-ghost" type="button" style="padding:0.35rem 0.7rem;font-size:0.78rem">Copy</button>
+          </div>
+          <div class="contact-item">
+            <div>
+              <strong>Location</strong>
+              <span>Pune, Maharashtra, India</span>
+            </div>
+            <span class="badge teal">IST (UTC+5:30)</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <a class="btn btn-secondary" href="https://github.com/Jaydhotre-Engg" target="_blank" rel="noreferrer" style="flex:1">GitHub ↗</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/jay-dhotre-357b33329" target="_blank" rel="noreferrer" style="flex:1">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="card contact-form">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--ink-soft)">Quick Draft Builder <span style="font-weight:500;color:var(--ink-muted)">(100% static · opens your email app)</span></div>
+          <div class="field">
+            <label for="cName">Your Name</label>
+            <input id="cName" type="text" placeholder="Prof. / Recruiter / Collaborator" />
+          </div>
+          <div class="field">
+            <label for="cTopic">Topic</label>
+            <select id="cTopic">
+              <option>Master&apos;s Research / Supervision</option>
+              <option>AI / ML Internship or Role</option>
+              <option>Project or Hackathon Collaboration</option>
+              <option>Just Saying Hi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" placeholder="Write a quick note..."></textarea>
+          </div>
+          <label class="honeypot-row">
+            <input id="humanTrap" type="checkbox" />
+            <span>Are you a human? If so, please ignore this checkbox.</span>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
+            <button class="btn btn-primary" type="submit">Open Email Draft</button>
+            <button id="copyDraftBtn" class="btn btn-ghost" type="button">Copy Formatted Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Comeau-style wave divider -->
+  <svg class="wave-divider" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,26 C240,52 480,0 720,24 C960,48 1200,4 1440,24 L1440,44 L0,44 Z" fill="var(--bg-elevated)" />
+  </svg>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-mark">JD</span>
+            <span>Jay Prabhakar Dhotre</span>
+          </a>
+          <p style="margin:0.8rem 0 0;font-size:0.9rem;color:var(--ink-muted);max-width:34ch">
+            Building multimodal AI, computer vision, and reliable software from Pune, India — with a soft spot for clean typography and playful web interactions.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Publications</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#journey">Experience</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Academic Focus</h4>
+          <ul>
+            <li><a href="#research">ICICCT 2026 / IJCRT</a></li>
+            <li><a href="#journey">APCOER · SPPU (9.48 SGPA)</a></li>
+            <li><a href="#beyond">JLPT N5 &amp; Books</a></li>
+            <li><a href="#contact">Fall 2027 Outreach</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/Jaydhotre-Engg" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/jay-dhotre-357b33329" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:jaydhotre125@gmail.com">jaydhotre125@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Jay Prabhakar Dhotre. Static site ready for GitHub Pages.</span>
+        <span>Crafted in HTML, CSS &amp; Vanilla JS · Zero build step.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span id="projectModalBadge" class="badge violet">Project</span>
+          <h3 id="projectModalTitle" style="margin-top:0.45rem;font-size:1.35rem">Title</h3>
+          <div id="projectModalSubtitle" style="font-size:0.88rem;color:var(--ink-muted)"></div>
+        </div>
+        <button class="btn btn-ghost" type="button" data-close-modal style="padding:0.35rem 0.7rem">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="projectModalSummary" style="margin:0;color:var(--ink-soft)"></p>
+        <h4>Key Highlights</h4>
+        <ul id="projectModalHighlights"></ul>
+        <h4>Technology Stack</h4>
+        <div id="projectModalStack" class="tag-row"></div>
+        <div style="margin-top:1.35rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+          <a id="projectModalLink" class="btn btn-primary" href="https://github.com/Jaydhotre-Engg" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          <button class="btn btn-ghost" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Monochrome Academic CV Modal -->
+  <div id="cvModalBackdrop" class="modal-backdrop print-target" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="cvModalTitle" style="font-size:1.4rem">Jay Prabhakar Dhotre</h2>
+          <div style="font-size:0.85rem;color:var(--ink-muted)">Pune, Maharashtra, India · jaydhotre125@gmail.com · +91 8766981900 · github.com/Jaydhotre-Engg</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:0.45rem">
+          <button id="printCvBtn" class="btn btn-secondary" type="button" style="padding:0.38rem 0.8rem;font-size:0.8rem">Print / Save PDF</button>
+          <button class="btn btn-ghost" type="button" data-close-modal style="padding:0.38rem 0.7rem">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h4>Education</h4>
+        <ul>
+          <li><strong>B.E. in Computer Engineering (2023–2027)</strong> — Anantrao Pawar College of Engineering &amp; Research (APCOER), Savitribai Phule Pune University (SPPU). Current SGPA: 9.48/10 (Top 10% academic standing).</li>
+        </ul>
+        <h4>Publications &amp; Conferences</h4>
+        <ul>
+          <li><em>Adaptive Multi-Sensor Fusion with Context-Aware Feedback for Visually Impaired Navigation</em> — Published in IJCRT (Oct 2026); presented at ICICCT 2026 &amp; ICNIEE 2026.</li>
+          <li>Additional conference paper acceptances: ICAMC, ICICV, and DACS-2026 (NIT Rourkela).</li>
+        </ul>
+        <h4>Internships</h4>
+        <ul>
+          <li><strong>AI-ML Virtual Intern</strong>, EduSkills Foundation (Jan–Mar 2026) — TensorFlow, neural networks, object detection, image classification.</li>
+          <li><strong>Data Science with AI &amp; ML Intern</strong>, SANYU Infotech Pvt. Ltd., Pune (Jan–Feb 2026) — preprocessing, feature engineering, model evaluation.</li>
+          <li><strong>Technical Intern</strong>, StepUP Solutions PVT (2025–2026) &amp; Remote Intern (Power BI / Full-Stack), Cognifyz Technologies.</li>
+        </ul>
+        <h4>Selected Projects</h4>
+        <ul>
+          <li><strong>SecureVault 2.0</strong> — React 18, TypeScript, FastAPI, SQLite, Fernet, SHA-256, Pinata/IPFS, Ethereum Sepolia Solidity.</li>
+          <li><strong>AI Notes Assistant</strong> — Python, Streamlit, ChromaDB, Ollama (local RAG).</li>
+          <li><strong>Real-Time Face Emotion Recognition</strong> — Python, OpenCV, MediaPipe.</li>
+          <li><strong>Student Performance Tracker</strong> — HTML, CSS, Python, MongoDB.</li>
+        </ul>
+        <h4>Skills &amp; Languages</h4>
+        <ul>
+          <li>Python, C++, SQL, Java, R, TypeScript, React 18, FastAPI, TensorFlow, OpenCV, MediaPipe, ChromaDB, Ollama, Docker, Git, LaTeX (IEEEtran).</li>
+          <li>Japanese language study (sat for JLPT N5, Dec 2026); authored <em>24 Skills Kill You</em> (Sept 2026).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
